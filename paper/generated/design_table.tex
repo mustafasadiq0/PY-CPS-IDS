@@ -1,0 +1,20 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Simulation scenarios, network levels and sensor noise levels (values from \texttt{pycps\_ids/config.py}). Runs last 90 simulated minutes; features use 10\,s windows. The moderate network level is used unless stated otherwise.}\label{tab:design}
+\begin{tabular}{lrrr}\toprule
+Scenario & Intersections & Devices & Gateways\\\midrule
+Small district & 4 & 40 & 1 \\
+Critical corridor & 12 & 120 & 3 \\
+Medium urban area & 16 & 200 & 4 \\
+\bottomrule\end{tabular}\\[6pt]
+\begin{tabular}{lrrrrr}\toprule
+Network level & Link delay (ms) & Link loss (\%) & Backhaul delay (ms) & Backhaul loss (\%) & Outages/h\\\midrule
+Mild & 20--40 & 1 & 30--60 & 0.5 & 0 \\
+Moderate & 40--80 & 4 & 60--120 & 2 & 1 \\
+Severe & 80--120 & 8 & 100--200 & 8 & 4 \\
+\bottomrule\end{tabular}\\[6pt]
+\begin{tabular}{lrrrr}\toprule
+Noise level & Reading noise (\%) & Dropouts (\%) & Stuck-at faults/device-h & Stuck for (s)\\\midrule
+Clean & 3--3 & 0 & 0 & 0--0 \\
+Messy & 3--7 & 2 & 0.5 & 5--15 \\
+\bottomrule\end{tabular}
+\end{table}

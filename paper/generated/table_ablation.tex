@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small
+\caption{Ablations: F1 per scenario (mean over 10 test seeds).}\label{tab:ablation}
+\begin{tabular}{lrrr}\toprule
+Detector & Small & Corridor & Medium\\\midrule
+Fog & 0.55 & 0.54 & 0.54\\
+Fog, network only & 0.46 & 0.46 & 0.45\\
+Fog, physical only & 0.17 & 0.19 & 0.19\\
+Cloud & 0.57 & 0.55 & 0.54\\
+Cloud, MLP & 0.56 & 0.53 & 0.53\\
+Hybrid & 0.55 & 0.55 & 0.55\\
+Hybrid, no edge score & 0.55 & 0.55 & 0.54\\
+Hybrid, no cloud context & 0.55 & 0.54 & 0.54\\
+\bottomrule\end{tabular}
+\end{table}

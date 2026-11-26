@@ -1,0 +1,15 @@
+\begin{table}[t]\centering\small
+\caption{Operational cost, medium urban area (10 test seeds). \emph{Attacked devices detected}: share of (episode, target) pairs with at least one alert during the attack. Latency is from attack start to the first alert, over detected pairs. Backhaul overhead is IDS-related traffic between gateways and cloud for the whole city. \emph{False alarms/h}: alerts per hour for the whole city on three attack-free runs. The cloud row uses a 30\,s batch; the indented rows repeat its latency for 5\,s batches and streaming. Inference time is per device-window on one CPU core (batch prediction); model size is the serialized size, not run-time memory.}\label{tab:ops}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}\toprule
+ & Attacked devices & \multicolumn{2}{c}{Latency (s)} & Backhaul & False & Inference & Model\\
+Detector & detected & median & 90th pct. & (B/s) & alarms/h & ($\mu$s/window) & (kB)\\\midrule
+Rules & 37\% & 10.1 & 18.3 & 7.3 & 28.9 & 0.03 & 0\\
+Edge & 28\% & 9.0 & 14.0 & 5.7 & 0.0 & 0.04 & 3\\
+Fog & 51\% & 11.1 & 26.1 & 10.4 & 53.6 & 3.78 & 10,781\\
+Cloud & 50\% & 33.0 & 57.0 & 8,605.0 & 9.2 & 4.25 & 12,229\\
+\quad batch 5\,s & 50\% & 17.0 & 38.0 & & & & \\
+\quad batch 0\,s (streaming) & 50\% & 12.1 & 33.1 & & & & \\
+Hybrid & 50\% & 12.1 & 33.0 & 410.6 & 6.1 & 4.76 & 11,814\\
+\bottomrule\end{tabular}
+\end{table}

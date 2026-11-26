@@ -1,0 +1,4 @@
+[small] F1: {'cloud': 0.5015, 'edge': 0.4507, 'fog': 0.5054, 'fog_net': 0.5028, 'fog_phy': 0.0762, 'hybrid': 0.5069, 'hybrid_noctx': 0.5058, 'hybrid_noedge': 0.5065, 'rules': 0.4993}
+[corridor] F1: {'cloud': 0.5616, 'edge': 0.4988, 'fog': 0.5467, 'fog_net': 0.5542, 'fog_phy': 0.0926, 'hybrid': 0.5705, 'hybrid_noctx': 0.5457, 'hybrid_noedge': 0.5702, 'rules': 0.5451}
+[medium] F1: {'cloud': 0.4768, 'edge': 0.426, 'fog': 0.4725, 'fog_net': 0.4692, 'fog_phy': 0.0843, 'hybrid': 0.489, 'hybrid_noctx': 0.4723, 'hybrid_noedge': 0.4874, 'rules': 0.4607}
+[medium] robustness F1: {'mild': {'cloud': 0.4833, 'edge': 0.4257, 'fog': 0.4731, 'hybrid': 0.4862, 'rules': 0.4653}, 'moderate': {'cloud': 0.4768, 'edge': 0.426, 'fog': 0.4725, 'hybrid': 0.489, 'rules': 0.4607}, 'severe': {'cloud': 0.4413, 'edge': 0.4258, 'fog': 0.4679, 'hybrid': 0.4831, 'rules': 0.4539}}

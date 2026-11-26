@@ -1,0 +1,779 @@
+{
+ "fog_phy": [
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.0,
+   "n": 427
+  },
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.001,
+   "n": 818
+  },
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.002,
+   "n": 1738
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.0,
+   "n": 390
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.0,
+   "n": 676
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.002,
+   "n": 1326
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.0,
+   "n": 460
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.002,
+   "n": 960
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.003,
+   "n": 1949
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.818,
+   "n": 165
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.836,
+   "n": 317
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.008,
+   "n": 603
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.433,
+   "n": 187
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.496,
+   "n": 250
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.002,
+   "n": 632
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.74,
+   "n": 262
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.755,
+   "n": 400
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.001,
+   "n": 733
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.373,
+   "n": 888
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.293,
+   "n": 1952
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.004,
+   "n": 3642
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.202,
+   "n": 902
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.349,
+   "n": 1369
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.004,
+   "n": 2753
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.367,
+   "n": 649
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.34,
+   "n": 1027
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.002,
+   "n": 2206
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.548,
+   "n": 62
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.496,
+   "n": 139
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 212
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.0,
+   "n": 107
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.0,
+   "n": 161
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.005,
+   "n": 208
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 1.0,
+   "n": 48
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.88,
+   "n": 117
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.016,
+   "n": 247
+  }
+ ],
+ "fog_phy_fpr_by_sensor": {
+  "energy": 0.0063,
+  "light": 0.0076,
+  "traffic": 0.002
+ },
+ "fog": [
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 1.0,
+   "n": 427
+  },
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.998,
+   "n": 818
+  },
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.999,
+   "n": 1738
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.995,
+   "n": 390
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.99,
+   "n": 676
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.99,
+   "n": 1326
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.996,
+   "n": 460
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.999,
+   "n": 960
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.997,
+   "n": 1949
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.842,
+   "n": 165
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.833,
+   "n": 317
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 603
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.481,
+   "n": 187
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.572,
+   "n": 250
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 632
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.748,
+   "n": 262
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.772,
+   "n": 400
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 733
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.404,
+   "n": 888
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.31,
+   "n": 1952
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 3642
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.221,
+   "n": 902
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.364,
+   "n": 1369
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 2753
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.384,
+   "n": 649
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.347,
+   "n": 1027
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 2206
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.516,
+   "n": 62
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.547,
+   "n": 139
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 212
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.0,
+   "n": 107
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.012,
+   "n": 161
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 208
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 1.0,
+   "n": 48
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.88,
+   "n": 117
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 247
+  }
+ ],
+ "fog_fpr_by_sensor": {
+  "energy": 0.009,
+  "light": 0.0096,
+  "traffic": 0.0003
+ },
+ "hybrid": [
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 1.0,
+   "n": 427
+  },
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 1.0,
+   "n": 818
+  },
+  {
+   "attack": "dos",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.999,
+   "n": 1738
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.992,
+   "n": 390
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.985,
+   "n": 676
+  },
+  {
+   "attack": "dos",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.986,
+   "n": 1326
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.998,
+   "n": 460
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 1.0,
+   "n": 960
+  },
+  {
+   "attack": "dos",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.999,
+   "n": 1949
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.818,
+   "n": 165
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.77,
+   "n": 317
+  },
+  {
+   "attack": "fdi",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 603
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.513,
+   "n": 187
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.536,
+   "n": 250
+  },
+  {
+   "attack": "fdi",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 632
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.748,
+   "n": 262
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.705,
+   "n": 400
+  },
+  {
+   "attack": "fdi",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 733
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.458,
+   "n": 888
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.335,
+   "n": 1952
+  },
+  {
+   "attack": "replay",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 3642
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.28,
+   "n": 902
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.394,
+   "n": 1369
+  },
+  {
+   "attack": "replay",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 2753
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.438,
+   "n": 649
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.393,
+   "n": 1027
+  },
+  {
+   "attack": "replay",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 2206
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "energy",
+   "tpr": 0.613,
+   "n": 62
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "light",
+   "tpr": 0.525,
+   "n": 139
+  },
+  {
+   "attack": "spoof",
+   "intensity": "high",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 212
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "energy",
+   "tpr": 0.0,
+   "n": 107
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "light",
+   "tpr": 0.0,
+   "n": 161
+  },
+  {
+   "attack": "spoof",
+   "intensity": "low",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 208
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "energy",
+   "tpr": 0.917,
+   "n": 48
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "light",
+   "tpr": 0.846,
+   "n": 117
+  },
+  {
+   "attack": "spoof",
+   "intensity": "medium",
+   "sensor": "traffic",
+   "tpr": 0.0,
+   "n": 247
+  }
+ ],
+ "hybrid_fpr_by_sensor": {
+  "energy": 0.0081,
+  "light": 0.0102,
+  "traffic": 0.0003
+ }
+}

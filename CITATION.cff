@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PyCPS-IDS: a discrete-event simulator for intrusion detection placement in smart-city IoT"
+version: 2.0.0
+date-released: 2026-11-26
+license: MIT
+authors:
+  - family-names: Aljumaily
+    given-names: Mustafa S.
+    orcid: "https://orcid.org/0000-0002-7886-9537"
+    affiliation: "Daw Alfada Company, Iraq"
+    email: mustafa.s@daw-alfada.com
+  - family-names: Abd
+    given-names: Hayder Kareem
+    affiliation: "Daw Alfada Company, Iraq"
+  - family-names: Alseelawi
+    given-names: Nawar S.
+    affiliation: "University of Misan, Iraq"

@@ -1,0 +1,102 @@
+\subsection{Overall detection}
+Table~\ref{tab:main} gives detection on the confirmatory test seeds. In all three scenarios the fog, cloud and hybrid detectors reached similar F1 (0.54--0.57); the largest mean difference between any of them and the fog was 0.018. Table~\ref{tab:stats} gives the paired comparisons. The hybrid was equivalent to the fog within $\pm$0.02 F1 in 3 of three scenarios. The cloud was equivalent to the fog in 1 (medium); in the other scenarios its interval was too wide to show equivalence, and no difference survived Holm correction. Small differences can be statistically detectable without being practically relevant: in the corridor the hybrid's +0.010 F1 over the fog was significant after correction ($p$=0.008) and also inside the equivalence margin. The hybrid ranked windows better than the fog in every scenario (ROC-AUC +0.021--+0.026; Table~\ref{tab:stats}), but at the operating threshold this did not translate into higher F1.
+
+Fog improved on the percentile-rule baseline by 0.054--0.065 F1 and on its own network-only variant by 0.083--0.091. The edge detector, which sees only the device's own stream, reached F1 0.45--0.47 with precision 0.96 and the lowest recall. Recall is limited by attack type rather than placement: replay, FDI and spoofing make up 70\% of malicious windows in the medium area, and Section~\ref{sec:attackres} shows that most of them leave no evidence that any tier can see.
+
+\gen{table_main.tex}
+
+\begin{table}[t]\centering\small
+\caption{Paired differences on the same 10 test seeds: mean, 95\% bootstrap interval, Holm-adjusted two-sided $p$ (family of 39 tests), and whether a Holm-adjusted paired TOST test shows equivalence within $\pm$0.02. Upper block: F1; lower block: ROC-AUC.}\label{tab:stats}
+\begin{tabular}{llrrrc}\toprule
+Scenario & Comparison & $\Delta$ & 95\% interval & $p_\text{Holm}$ & Equivalent\\\midrule
+Small & hybrid $-$ fog & -0.003 & [-0.009, +0.003] & 1.000 & yes\\
+Small & cloud $-$ fog & +0.018 & [+0.001, +0.039] & 1.000 & no\\
+Small & cloud (MLP) $-$ cloud & -0.011 & [-0.020, -0.002] & 0.519 & no\\
+Small & fog $-$ fog (network only) & +0.089 & [+0.063, +0.120] & 0.008 & no\\
+Small & fog $-$ rules & +0.065 & [+0.038, +0.099] & 0.071 & no\\
+Corridor & hybrid $-$ fog & +0.010 & [+0.007, +0.013] & 0.008 & yes\\
+Corridor & cloud $-$ fog & +0.005 & [-0.007, +0.018] & 1.000 & no\\
+Corridor & cloud (MLP) $-$ cloud & -0.019 & [-0.029, -0.009] & 0.121 & no\\
+Corridor & fog $-$ fog (network only) & +0.083 & [+0.071, +0.094] & $<$0.001 & no\\
+Corridor & fog $-$ rules & +0.055 & [+0.046, +0.063] & $<$0.001 & no\\
+Medium & hybrid $-$ fog & +0.007 & [+0.003, +0.010] & 0.135 & yes\\
+Medium & cloud $-$ fog & +0.000 & [-0.006, +0.006] & 1.000 & yes\\
+Medium & cloud (MLP) $-$ cloud & -0.011 & [-0.026, +0.002] & 1.000 & no\\
+Medium & fog $-$ fog (network only) & +0.091 & [+0.074, +0.109] & $<$0.001 & no\\
+Medium & fog $-$ rules & +0.054 & [+0.039, +0.069] & 0.003 & no\\
+\midrule
+Small & hybrid $-$ fog & +0.023 & [+0.015, +0.031] & 0.016 & no\\
+Small & cloud $-$ fog & +0.022 & [+0.010, +0.035] & 0.135 & no\\
+Corridor & hybrid $-$ fog & +0.021 & [+0.018, +0.025] & $<$0.001 & no\\
+Corridor & cloud $-$ fog & +0.015 & [+0.008, +0.022] & 0.070 & no\\
+Medium & hybrid $-$ fog & +0.026 & [+0.022, +0.031] & $<$0.001 & no\\
+Medium & cloud $-$ fog & +0.021 & [+0.015, +0.026] & 0.002 & no\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Detection by attack type}\label{sec:attackres}
+Figure~\ref{fig:attack} and Table~\ref{tab:attack} break detection down by attack. \textbf{Flooding} was detected in 96\% or more of malicious windows by every tier, including the edge, because a flooding device sees its own send rate rise. \textbf{Spoofing} was detected in 18--22\% of windows at the fog and above and never at the edge. Because the attacker jams the victim, transmits on the victim's link and continues its sequence numbers, the gateway sees one well-formed stream, and the network-only fog variant detected 0--3\% of spoofed windows. What remains is the content of the injected values. Table~\ref{tab:breakdown} shows that spoofing with biased values (medium intensity) was caught in 88--100\% of windows on light and energy sensors and spoofing with random in-range values (high) in 50--55\%, while copying the victim's last overheard reading (low) was caught in 0\% or fewer. \textbf{FDI} was detected in 32\% and \textbf{replay} in 15\% of malicious windows by the fog in the medium area.
+
+The network-only fog ablation detected flooding as well as the full detector and almost no FDI, replay or spoofing; the physical-only ablation did the reverse (Table~\ref{tab:attack}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/tpr_by_attack.pdf}
+\caption{Share of malicious windows detected by attack type and detector, per scenario (mean over 10 test seeds; error bars are one standard deviation across seeds).}\label{fig:attack}
+\end{figure}
+
+\gen{table_attack.tex}
+
+\paragraph{Which value attacks are detectable.} Table~\ref{tab:breakdown} splits the physical-only fog detector's recall by sensor type and intensity. On light sensors and energy meters, FDI was detected in 43--84\% of windows, rising with intensity, and replay in 20--37\%. On traffic counters, value attacks were detected in at most 2\% of windows at any intensity: a counter reports a 30\,s count of a few to a few dozen vehicles, so its benign window-to-window variation exceeds even a 40--60\% bias, and at the chosen threshold no per-window detector separated the two. Traffic counters are half of all devices, so this one sensor type bounds the achievable recall for value attacks.
+
+\begin{table}[t]\centering\small
+\caption{Recall of the physical-only fog detector by attack, intensity and sensor type (medium urban area, 10 test seeds). Spoofing intensities: low = copy of the victim's last overheard reading; medium = that reading biased by +15--25\%; high = random values in the victim's normal range.}\label{tab:breakdown}
+\begin{tabular}{llrrr}\toprule
+Attack & Intensity & Light & Energy & Traffic\\\midrule
+FDI & low & 0.50 & 0.43 & 0.00\\
+FDI & medium & 0.76 & 0.74 & 0.00\\
+FDI & high & 0.84 & 0.82 & 0.01\\
+Replay & low & 0.35 & 0.20 & 0.00\\
+Replay & medium & 0.34 & 0.37 & 0.00\\
+Replay & high & 0.29 & 0.37 & 0.00\\
+Spoofing & low & 0.00 & 0.00 & 0.01\\
+Spoofing & medium & 0.88 & 1.00 & 0.02\\
+Spoofing & high & 0.50 & 0.55 & 0.00\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Latency, overhead, false alarms and compute}
+Table~\ref{tab:ops} reports operational costs for the medium area. Fog, cloud and hybrid alerted on about the same share of attacked devices (0.50--0.51). The cloud's median time to first alert was 33\,s with its default 30\,s batch, 17\,s with 5\,s batches and 12\,s when streaming, against 11\,s for the fog (Figure~\ref{fig:latency}): the cloud's delay comes from how it batches, not from the backhaul. For flooding the fog alerted within one window (median 9\,s); for the FDI attacks it detected, the median was 16\,s. Streaming every reading to the cloud generated 8,605\,B/s of traffic on the backhaul that exists only for detection, against 10\,B/s of fog alerts and 411\,B/s for the hybrid's summaries and alerts --- a 21-fold difference between cloud and hybrid at equal detection (Figure~\ref{fig:overhead}). If the readings are sent to the cloud anyway for other purposes, the cloud's incremental IDS traffic is close to zero; the comparison then reduces to latency, robustness and false alarms.
+
+False alarms separated the detectors more than detection did. On attack-free runs of the medium area the fog raised 53.6 false alarms per hour for the whole city, the rule baseline 28.9, the cloud 9.2, the hybrid 6.1 and the edge 0.0. During attack runs the false alarm rate was higher for every detector (about 301 per hour for the fog), because most false positives fall on benign devices next to an attack (for example, devices whose packets are dropped by a flooded queue). The forest-based fog, cloud and hybrid models took 3.8--4.8\,$\mu$s per device-window and serialized to 11--12\,MB; the edge tree took 0.04\,$\mu$s and 3\,kB.
+
+\gen{table_ops.tex}
+
+\begin{figure}[t]\centering
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figures/latency_cdf.pdf}\caption{Time from attack start to first alert, medium area (cloud: 30\,s batch). Curves end at the share of attacked devices detected.}\label{fig:latency}\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{figures/f1_vs_overhead.pdf}\caption{F1 against IDS traffic on the backhaul, medium area (95\% intervals over seeds).}\label{fig:overhead}\end{minipage}
+\end{figure}
+
+\subsection{Robustness to network degradation and sensor faults}
+With models trained at the moderate network level, the severe level (8\% link loss, 8\% backhaul loss, about four backhaul outages per hour) left the cloud without data for 6\% of device-windows and lowered its F1 from 0.540 to 0.517; fog and hybrid F1 changed by at most 0.002 (Table~\ref{tab:robust}). The hybrid keeps deciding at the fog when cloud context is missing, which is why it stayed at the fog's level.
+
+Sensor faults had a larger effect. Applied to messy runs (more noise, dropouts and stuck-at faults), models trained on clean runs lost 28--35\% of their F1, mainly through more false positives (fog FPR 0.0043 on clean and 0.0227 on messy runs). Re-choosing only the thresholds on messy validation runs, without retraining, restored F1 to 0.48--0.49, and retraining on messy runs to 0.52. The rule baseline (0.49) and the edge tree (0.45) were unaffected.
+
+\gen{table_robust.tex}
+
+\subsection{Ablations}
+Removing the edge score or the cloud context from the hybrid changed F1 by at most 0.009 in any scenario (Table~\ref{tab:ablation}). Replacing the cloud's random forest by a multilayer perceptron lowered cloud F1 by 0.011--0.019: with a different model family at the cloud, a placement comparison would have attributed part of that gap to placement.
+
+\gen{table_ablation.tex}
+
+\subsection{Development history}\label{sec:history}
+Table~\ref{tab:history} lists the three versions of the pipeline. In v0, physical features entered the models in raw units and without the sensor type, so noisy traffic counters masked the informative light and energy sensors (physical-only F1 0.08). v1 added per-device scaling learned on training seeds and the sensor type. v2 made the spoofing attacker transmit on the victim's link with jamming and continued sequence numbers (in v0 and v1 it used its own link, which made spoofing nearly trivial to detect), gave the cloud the same model family as the fog and a city-wide feature, cross-fitted the hybrid's edge scores, set replay offsets by intensity and removed unused timestamp jitter. Each change was made after looking at results on development seeds. The ranking of fog, cloud and hybrid changed between versions by amounts of the order of 0.01--0.02 F1, which is why we report only differences that hold on confirmatory seeds and treat smaller ones as ties.
+
+\begin{table}[t]\centering\small
+\caption{Development history, medium urban area: F1 of the fog, cloud and hybrid detectors, F1 of the physical-only fog detector, and fog TPR for spoofing and FDI. v0 and v1 were evaluated on development seeds; v2 is the frozen pipeline on confirmatory seeds. Result files of every version are in the repository.}\label{tab:history}
+\begin{tabular}{llrrrrrr}\toprule
+Version & Seeds & Fog & Cloud & Hybrid & Fog, physical & Spoof TPR & FDI TPR\\\midrule
+v0 & 101--110 & 0.472 & 0.477 & 0.489 & 0.08 & 0.99 & 0.01\\
+v1 & 101--110 & 0.543 & 0.541 & 0.543 & 0.18 & 0.99 & 0.32\\
+v2 (this paper) & 201--210 & 0.540 & 0.540 & 0.547 & 0.19 & 0.20 & 0.32\\
+\bottomrule\end{tabular}
+\end{table}

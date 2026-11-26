@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,tabularx}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\gen}[1]{\input{generated/#1}}
+
+\title{\gen{title.tex}}
+\author{Mustafa S.\ Aljumaily\thanks{Corresponding author: \href{mailto:mustafa.s@daw-alfada.com}{mustafa.s@daw-alfada.com}}\\ {\small R\&D Department, Daw Alfada Company, Iraq}
+\and Hayder Kareem Abd\\ {\small Daw Alfada Company, Iraq}
+\and Nawar S.\ Alseelawi\\ {\small University of Misan, Amarah, Iraq}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\gen{abstract.tex}
+\end{abstract}
+
+\noindent\textbf{Keywords:} cyber-physical systems security, smart-city IoT, discrete-event simulation, intrusion detection, edge--fog--cloud placement, false data injection, replay attacks, spoofing
+
+\section{Introduction}
+Smart-city services such as adaptive street lighting, traffic monitoring and energy metering depend on large numbers of low-cost networked sensors, and deployed systems of this kind have been shown to be insecure \citep{ghena2014green,ronen2016extended}. An attacker who controls some of these devices, or who can transmit on their radio links, can manipulate the physical picture that operators and control loops act on. Intrusion detection systems (IDS) for such deployments are usually trained and tested on datasets recorded at a fixed vantage point \citep{zarpelao2017survey,ferrag2022edge,koroniotis2019botiot,alsaedi2020toniot}. Recorded datasets cannot answer a design question that every integrator faces: \emph{where} should detection run --- on the device, at the district gateway (fog), in the cloud, or across tiers --- given that each tier sees different data, at different delays, over links that lose packets.
+
+Answering that question needs a simulator in which the same attacks can be replayed while the observation point, the network quality and the sensor noise change, and in which every tier observes only what it would observe in a deployment. This paper presents PyCPS-IDS, an open-source Python simulator built for that comparison, and reports what it shows. Our contributions are:
+\begin{enumerate}
+  \item A SimPy-based simulator that couples urban physical processes (traffic arrivals, ambient light, adaptive street lighting, energy use) with devices, lossy wireless links, finite gateway queues and a lossy backhaul, and that records separately what the device, the gateway and the cloud each observe (Section~\ref{sec:sim}).
+  \item An explicit threat model and four attack classes --- flooding (DoS), identity spoofing on the victim's own link, replay of the device's own past readings, and false data injection (FDI) --- each with three intensity levels and ground-truth labels (Sections~\ref{sec:threat} and \ref{sec:attacks}).
+  \item An evaluation protocol with a frozen pipeline, confirmatory test seeds drawn only after freezing, thresholds fixed on validation seeds, bootstrap intervals, Holm-corrected paired tests and equivalence tests, false alarms per hour on attack-free runs, and measured detection latency and backhaul overhead (Section~\ref{sec:protocol}).
+  \item A comparison of five detectors (rules, edge, fog, cloud, hybrid) across three city scenarios, three network-degradation levels and two sensor-noise levels, with ablations that separate the effect of each tier's observations from the effect of the model family (Section~\ref{sec:results}).
+\end{enumerate}
+Every number in this paper is read from result files written by the released code, and every table is generated from those files.
+
+\section{Related Work}\label{sec:related}
+\paragraph{IoT and smart-city intrusion detection.} Surveys of IoT intrusion detection classify approaches by detection method and by placement, and note that most are evaluated on recorded traffic \citep{zarpelao2017survey}. SVELTE places lightweight modules on constrained nodes and the main analysis at the border router of a 6LoWPAN network \citep{raza2013svelte}, an early instance of the edge/gateway split studied here. Fog computing was proposed to move computation close to devices for latency and bandwidth reasons \citep{bonomi2012fog}, and distributed fog-level detection has been evaluated for IoT attacks \citep{diro2018distributed}; lightweight online detectors run on gateway-class hardware \citep{mirsky2018kitsune}. Public datasets such as N-BaIoT \citep{meidan2018nbaiot}, Bot-IoT \citep{koroniotis2019botiot}, TON\_IoT \citep{alsaedi2020toniot} and Edge-IIoTset \citep{ferrag2022edge} provide realistic traffic from fixed testbeds, but each fixes where observations were taken and the network conditions they were taken under. Flooding by compromised IoT devices is a documented threat \citep{antonakakis2017mirai}. Identity spoofing in wireless sensor networks can be detected from received signal strength when cryptographic authentication is absent \citep{chen2010identity}; our simulator has no radio channel, so it can test only packet-level spoofing evidence. Our earlier work combined network and physical features for smart-home and smart-city IDS, evaluated on public datasets and a simple simulation \citep{aljumaily2025hybrid}; here the simulator is the experimental instrument.
+
+\paragraph{Physics-based detection and active defenses in CPS.} Attacks that alter sensor values while leaving traffic patterns intact --- false data injection \citep{liu2009fdi} and replay \citep{mo2009replay} --- are invisible to purely network-level monitoring. Physics-based detectors compare measurements with a model of the process or with redundant measurements \citep{giraldo2018survey}, and stealthy attackers can keep their manipulation below such detectors' thresholds \citep{urbina2016stealthy}. Replay of recorded data cannot be detected by passive residual checks when the replayed data are statistically indistinguishable from current data; physical watermarking, in which the controller injects a secret excitation and checks that the sensors reflect it, was proposed for exactly this case \citep{mo2009replay,mo2015watermark}, and dynamic watermarking extends it to networked control systems \citep{satchidanandan2017dynamic}.
+
+\paragraph{Evaluation practice.} \citet{sommer2010outside} argue that anomaly-based network IDS face structural obstacles, including the high cost of false alarms and the difficulty of evaluation; \citet{arp2022dos} catalogue pitfalls in machine-learning security research, including data snooping, inappropriate baselines and thresholds tuned on test data. We follow their recommendations: test seeds are never used for fitting or thresholds, precision and false alarms per hour are reported alongside recall, and intervals are computed across independent simulation seeds.
+
+\paragraph{Simulation frameworks.} ns-3 \citep{riley2010ns3} and OMNeT++ \citep{varga2008omnet} provide packet-level fidelity; Cooja simulates Contiki sensor networks down to the instruction level \citep{osterlind2006cooja}; iFogSim models placement and resource management of applications across IoT, fog and cloud \citep{gupta2017ifogsim} but not attacks or detection; SUMO \citep{lopez2018sumo} provides microscopic traffic; mosaik \citep{schutte2011mosaik} composes smart-grid simulators; physical testbeds such as SWaT \citep{mathur2016swat} provide real process data for one plant. SimPy \citep{simpy} offers process-based discrete-event simulation in plain Python and has been used for smart-city IoT testbeds \citep{karanjkar2019simpy}. PyCPS-IDS trades protocol and radio fidelity for a single Python process in which simulation, feature extraction and model training share data structures, which makes large seed sweeps cheap.
+
+\section{The PyCPS-IDS Simulator}\label{sec:sim}
+\gen{design_table.tex}
+
+\subsection{City topology}
+A scenario fixes the number of intersections, devices and district gateways (Table~\ref{tab:design}). Intersections are assigned to districts in contiguous blocks, and devices are assigned round-robin to intersections. Each intersection hosts traffic sensors, light sensors and energy meters in a fixed pattern (about 50\%, 30\% and 20\% of devices), so every device has at least one neighbor of the same type at the same intersection. Device parameters (reporting period of 1, 2 or 3\,s; lane share for traffic sensors; calibration gain) are fixed per scenario, as they would be after commissioning; the physical processes, links, noise and attacks vary with the run seed.
+
+\subsection{Physical processes}
+Physical processes are computed on a 1\,s grid. Vehicle arrivals at each intersection follow a non-homogeneous Poisson process whose rate combines a per-intersection peak rate (0.3--1.8 vehicles/s), a two-peak daily profile and random micro-bursts (on average six per hour, 1.5--2.5$\times$ for 10--30\,s). Each run starts at a random time of day. A traffic sensor reports the vehicle flow on its lane share (binomial thinning of the intersection arrivals) as a 30\,s moving count in vehicles per minute. Ambient light per district is daylight modulated by a mean-reverting cloud factor; street lighting at each intersection dims with ambient light and brightens with traffic, and brownouts (about one per district per hour, 30--120\,s) reduce lamp output to 70\%. A light sensor measures ambient plus lamp light; an energy meter measures the intersection load, which depends on lamp level and a slowly varying load factor. Readings are therefore correlated within an intersection and, for light and energy, across types.
+
+\subsection{Devices, links and gateways}
+Each device is a SimPy process that wakes once per reporting period, reads its sensor with multiplicative Gaussian noise, and transmits a packet (device ID, sequence number, timestamp, value, 40--60 bytes) over its link. Links lose packets independently and delay them by a lognormal amount around a per-link mean. Each district gateway is a single-server queue with finite capacity (25--100 packets) and a service rate of twice the district's nominal offered load; packets arriving at a full queue are dropped. The gateway logs every served packet with the ingress link it arrived on, then forwards it over a lossy backhaul (with optional outages) to the cloud. Table~\ref{tab:design} lists the three network levels and the two noise levels; the \emph{messy} level raises reading noise to 3--7\% and adds 2\% reading dropouts and stuck-at faults (0.5 per device-hour, 5--15\,s).
+
+\subsection{Threat model}\label{sec:threat}
+The assets are the sensor readings that drive lighting and traffic decisions, and the availability of the district gateway. We consider two adversaries. \textbf{(A1) Compromised firmware} on some devices can make a device flood the gateway (DoS), scale its readings (FDI) or substitute its own earlier readings (replay). Because the firmware produces the packets, it also produces valid sequence numbers, timestamps and, if devices sign messages, valid signatures; message-level freshness checks therefore do not stop A1 replay. \textbf{(A2) A radio-proximate attacker} without the victim's keys (or on a network without per-packet authentication, common in legacy deployments \citep{ghena2014green}) jams a victim device so that its packets do not reach the gateway, and transmits in its name on the victim's own link, continuing its sequence numbers from overheard traffic (spoofing). The gateway and cloud are trusted. The \textbf{edge monitor} is assumed to run outside the compromised application --- for example in a separate trusted execution environment or on the network interface --- and to see the packets the device actually transmits. If A1 also controls the edge monitor, edge results are an upper bound. Adaptive attackers that shape manipulation to a known detector \citep{urbina2016stealthy}, gateway compromise and routing attacks are out of scope.
+
+\subsection{Attacks}\label{sec:attacks}
+Each district receives eight attack episodes per run, rotating through the four types, starting after minute 25 and never overlapping within a district. Intensity (low, medium, high) is drawn per episode. Twenty percent of FDI episodes are followed by a replay on the same devices (a two-stage attack).
+\begin{itemize}
+  \item \textbf{DoS (flooding, A1):} 5--15 compromised devices transmit at 2--3$\times$, 3--5$\times$ or 5--8$\times$ their normal rate for 30--180\,s, with normal-looking payloads. The gateway queue overflows and drops packets from benign devices too.
+  \item \textbf{Spoofing (A2):} for 45--120\,s the attacker jams 1--3 victims and transmits on each victim's link at its reporting period, with sequence numbers continuing the victim's. Low intensity sends a copy of the victim's last overheard reading (a 5\,s-old value with normal noise); medium sends that value biased by +15--25\%; high sends values drawn uniformly from the victim's 5th--95th percentile range. The victim keeps sampling, so its own transmitted stream is unchanged.
+  \item \textbf{Replay (A1):} firmware on 10--20 compromised devices replaces current readings with the device's own readings from 5--10 (low), 10--20 (medium) or 20--25 (high) minutes earlier for 60--200\,s, leaving packet timing unchanged.
+  \item \textbf{FDI (A1):} firmware on 5--10 compromised devices scales readings by $\pm$5--10\% (low), $\pm$15--25\% ramped over half the episode (medium) or $\pm$40--60\% abruptly (high) for 20--90\,s.
+\end{itemize}
+A device-window is labeled malicious when an attack targeting that device overlaps it by at least half the window. For DoS, the flooding devices are the positives; benign devices that lose packets in the congested queue are negatives, so false alarms on collateral damage are counted.
+
+\section{Detectors and Evaluation Protocol}\label{sec:protocol}
+\subsection{What each tier observes}
+Features are computed per device over 10\,s windows (Table~\ref{tab:features}), and each tier computes features only from its own log. The \textbf{edge} sees the device's own transmitted stream: send rate, and the level, jump and variability of its own values against its last 2 minutes. The \textbf{fog} (district gateway) sees received packets: count relative to the expected rate, duplicate and out-of-order sequence numbers, sequence gaps, number of distinct ingress links and share of packets on a link other than the registered one, inter-arrival variability, queue length and drops; and physical features: each device's deviation from its own 2-minute history and from the median of same-type devices at its intersection, expressed as a robust z-score against the ratio and spread learned on attack-free training windows. The \textbf{cloud} sees the packets that survived the backhaul; it keeps longer history (10-minute self history, 60\,s aggregates of neighbor residual, duplicates and link mismatch), a missing-data flag, and one feature no gateway can compute: each device's deviation from the city-wide median of its sensor type, which draws on all districts. It cannot see queue length or drops. The \textbf{hybrid} decides at the fog with fog features, the edge model's score, and the cloud's long-horizon context for the previous window, computed from 20-byte per-window fog summaries; a summary lost on the backhaul leaves the last received context in place and sets a missing flag. All three tiers also receive the device's sensor type.
+
+\gen{features_table.tex}
+
+\subsection{Models}
+The \textbf{rules} baseline normalizes each of seven fog features by its 99.9th percentile over attack-free training windows and scores a window by the largest normalized value; like every detector, its alert threshold on that score is chosen on the validation seeds. The \textbf{edge} model is a depth-4 decision tree, sized for a microcontroller. The \textbf{fog}, \textbf{cloud} and \textbf{hybrid} models are the same random forest \citep{breiman2001rf} (100 trees, maximum depth 14, minimum leaf size 3, balanced class weights, half-sample bootstrap), so that differences between them come from what each tier observes and not from the model family. An ablation replaces the cloud forest with a multilayer perceptron (64 and 32 hidden units) trained on oversampled positives. The hybrid is trained on \emph{cross-fitted} edge scores: the training seeds are split in two halves, an edge model is trained on each half, and each half's edge scores come from the model trained on the other half, so the hybrid never learns from edge scores that have seen their own labels. Further ablations train the fog model on network features only and on physical features only, and the hybrid without the edge score or without the cloud context. All models use scikit-learn \citep{pedregosa2011sklearn}.
+
+\subsection{Protocol}\label{sec:proto}
+\gen{protocol.tex}
+
+\textbf{Latency} is measured per attacked device: the time from attack start until the tier's first alert on a positive window, where the edge decides at the end of the window, the fog after the device-to-gateway delay, and the cloud after the gateway-to-cloud delay at its next batch (every 30\,s by default; 0 and 5\,s are also reported). \textbf{Overhead} is the IDS-related traffic on the backhaul: alert messages (32 bytes) for edge, fog and rules; every forwarded packet plus a 20-byte header for the cloud; summaries plus alerts for the hybrid. \textbf{Compute cost} is the per-window inference time on one CPU core and the serialized model size (not run-time memory).
+
+\section{Results}\label{sec:results}
+\gen{results.tex}
+
+\section{Discussion}\label{sec:discussion}
+\gen{discussion.tex}
+
+\section{Limitations}\label{sec:limits}
+\gen{limitations.tex}
+
+\section{Conclusion}
+\gen{conclusion.tex}
+
+\section*{Code and Data Availability}
+\gen{availability.tex}
+
+\section*{Use of AI Tools}
+An AI assistant (Claude, Anthropic) was used under the authors' direction to write and revise the simulator and experiment code, to run the experiments reported here, and to draft and edit the manuscript, including an internal review of the draft. The authors specified the research question, the design and the threat model, reviewed the code and the text, re-ran the released pipeline, and checked every reference against its source. The authors take full responsibility for the content.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

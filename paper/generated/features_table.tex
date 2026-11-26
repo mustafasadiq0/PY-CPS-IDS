@@ -1,0 +1,12 @@
+\begin{table}[t]\centering\small
+\caption{Features per device and 10\,s window, by the tier that can compute them.}\label{tab:features}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Tier & Features\\\midrule
+Edge & own send rate / expected rate; level of own values vs.\ own last 2\,min ($z$-score); jump from previous window; variability ratio\\
+Fog (network) & received count / expected; duplicate sequence numbers; out-of-order packets; sequence gaps; distinct ingress links; share of packets on an unregistered link; inter-arrival coefficient of variation; gateway queue length; queue drops\\
+Fog (physical) & $z$-score vs.\ own last 2\,min; jump; variability ratio; log-ratio to the median of same-type neighbors at the intersection, as a robust $z$-score against the median and MAD learned on attack-free training windows (neighbor residual)\\
+Cloud & fog network and physical features recomputed from packets that survived the backhaul (no queue length or drops); 10\,min self history; 60\,s means of neighbor residual, duplicates and link mismatch; missing-data flag; deviation from the city-wide median of the same sensor type (all districts)\\
+Hybrid & fog features + edge model score + cloud context for the previous window (10\,min $z$-score, 60\,s neighbor residual, duplicates and link mismatch, missing flag), computed from fog summaries\\
+All tiers & sensor type (traffic, light, energy), from the device registry\\
+\bottomrule\end{tabularx}
+\end{table}

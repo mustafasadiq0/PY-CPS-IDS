@@ -1,0 +1,27 @@
+\begin{table}[t]\centering\small
+\caption{Detection on held-out test seeds (moderate network, clean sensors). Means over the 10 confirmatory test seeds (201--210) with 95\% bootstrap intervals in brackets. Thresholds were fixed on validation seeds 5--6.}\label{tab:main}
+\begin{tabular}{lrrrrrr}\toprule
+Detector & TPR & FPR & Precision & F1 & ROC-AUC & PR-AUC\\\midrule
+\multicolumn{7}{l}{\textit{Small district} (6,691 malicious of 204,000 test device-windows)}\\
+Rules & 0.35 \scriptsize{[0.29, 0.41]} & 0.002 \scriptsize{[0.001, 0.003]} & 0.86 \scriptsize{[0.82, 0.90]} & 0.49 \scriptsize{[0.42, 0.55]} & 0.69 & 0.36\\
+Edge & 0.31 \scriptsize{[0.25, 0.37]} & 0.000 \scriptsize{[0.000, 0.001]} & 0.96 \scriptsize{[0.94, 0.98]} & 0.46 \scriptsize{[0.40, 0.53]} & 0.70 & 0.37\\
+Fog & 0.43 \scriptsize{[0.38, 0.48]} & 0.004 \scriptsize{[0.003, 0.005]} & 0.78 \scriptsize{[0.75, 0.81]} & 0.55 \scriptsize{[0.51, 0.60]} & 0.77 & 0.48\\
+Cloud & 0.43 \scriptsize{[0.38, 0.49]} & 0.002 \scriptsize{[0.002, 0.003]} & 0.86 \scriptsize{[0.83, 0.89]} & 0.57 \scriptsize{[0.52, 0.62]} & 0.79 & 0.50\\
+Hybrid & 0.45 \scriptsize{[0.40, 0.50]} & 0.006 \scriptsize{[0.005, 0.007]} & 0.72 \scriptsize{[0.67, 0.76]} & 0.55 \scriptsize{[0.51, 0.59]} & 0.79 & 0.49\\
+\midrule
+\multicolumn{7}{l}{\textit{Critical corridor} (20,945 malicious of 612,000 test device-windows)}\\
+Rules & 0.34 \scriptsize{[0.32, 0.37]} & 0.002 \scriptsize{[0.002, 0.003]} & 0.86 \scriptsize{[0.82, 0.89]} & 0.49 \scriptsize{[0.46, 0.52]} & 0.67 & 0.35\\
+Edge & 0.31 \scriptsize{[0.29, 0.35]} & 0.000 \scriptsize{[0.000, 0.001]} & 0.96 \scriptsize{[0.95, 0.97]} & 0.47 \scriptsize{[0.44, 0.51]} & 0.70 & 0.37\\
+Fog & 0.43 \scriptsize{[0.40, 0.47]} & 0.005 \scriptsize{[0.005, 0.006]} & 0.73 \scriptsize{[0.71, 0.76]} & 0.54 \scriptsize{[0.51, 0.57]} & 0.79 & 0.49\\
+Cloud & 0.43 \scriptsize{[0.40, 0.47]} & 0.005 \scriptsize{[0.004, 0.006]} & 0.75 \scriptsize{[0.73, 0.77]} & 0.55 \scriptsize{[0.52, 0.58]} & 0.80 & 0.50\\
+Hybrid & 0.45 \scriptsize{[0.42, 0.48]} & 0.006 \scriptsize{[0.005, 0.006]} & 0.73 \scriptsize{[0.71, 0.75]} & 0.55 \scriptsize{[0.53, 0.58]} & 0.81 & 0.50\\
+\midrule
+\multicolumn{7}{l}{\textit{Medium urban area} (28,982 malicious of 1,020,000 test device-windows)}\\
+Rules & 0.34 \scriptsize{[0.31, 0.38]} & 0.002 \scriptsize{[0.002, 0.002]} & 0.85 \scriptsize{[0.83, 0.87]} & 0.49 \scriptsize{[0.45, 0.52]} & 0.68 & 0.35\\
+Edge & 0.30 \scriptsize{[0.27, 0.33]} & 0.000 \scriptsize{[0.000, 0.000]} & 0.96 \scriptsize{[0.95, 0.97]} & 0.45 \scriptsize{[0.42, 0.49]} & 0.68 & 0.34\\
+Fog & 0.43 \scriptsize{[0.39, 0.46]} & 0.004 \scriptsize{[0.004, 0.005]} & 0.74 \scriptsize{[0.72, 0.77]} & 0.54 \scriptsize{[0.51, 0.57]} & 0.78 & 0.47\\
+Cloud & 0.43 \scriptsize{[0.40, 0.46]} & 0.004 \scriptsize{[0.004, 0.005]} & 0.74 \scriptsize{[0.71, 0.76]} & 0.54 \scriptsize{[0.51, 0.57]} & 0.80 & 0.49\\
+Hybrid & 0.43 \scriptsize{[0.40, 0.46]} & 0.004 \scriptsize{[0.004, 0.005]} & 0.75 \scriptsize{[0.72, 0.78]} & 0.55 \scriptsize{[0.52, 0.57]} & 0.81 & 0.49\\
+\bottomrule
+\end{tabular}
+\end{table}
